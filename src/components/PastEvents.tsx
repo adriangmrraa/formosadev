@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import Image from "next/image";
 import { useState, type CSSProperties, type KeyboardEvent } from "react";
 import type { EventVenue, PastEvent } from "../lib/types";
@@ -56,25 +56,37 @@ export function PastEvents({ events }: { events: PastEvent[] }) {
 
   if (!active) return null;
 
+  const moveEvent = (delta: number) => {
+    const currentIndex = events.findIndex((event) => event.id === active.id);
+    const next = events[(currentIndex + delta + events.length) % events.length];
+    setActiveId(next.id);
+  };
+
   const onSwitcherKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
     event.preventDefault();
-    const currentIndex = events.findIndex((e) => e.id === active.id);
-    const delta = event.key === "ArrowRight" ? 1 : -1;
-    const next = events[(currentIndex + delta + events.length) % events.length];
-    setActiveId(next.id);
+    moveEvent(event.key === "ArrowRight" ? 1 : -1);
   };
 
   return (
     <div>
       {events.length > 1 ? (
-        <div
-          role="group"
-          aria-label="Elegir evento anterior"
-          onKeyDown={onSwitcherKeyDown}
-          className="-mx-5 flex gap-3 overflow-x-auto px-5 pb-2 sm:gap-4"
-        >
-          {events.map((event, index) => {
+        <div className="flex items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onClick={() => moveEvent(-1)}
+            aria-label="Ver evento anterior"
+            className="flex size-11 shrink-0 items-center justify-center rounded-pill border border-hairline-strong bg-surface text-text transition-all duration-300 ease-[var(--ease-editorial)] hover:-translate-y-0.5 hover:border-lapacho hover:text-lapacho focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-[0.96] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+          >
+            <ArrowLeft aria-hidden="true" className="size-5" />
+          </button>
+          <div
+            role="group"
+            aria-label="Elegir evento anterior"
+            onKeyDown={onSwitcherKeyDown}
+            className="-mx-1 flex min-w-0 flex-1 gap-3 overflow-x-auto px-1 pb-2 sm:gap-4"
+          >
+            {events.map((event, index) => {
             const cover = coverOf(event);
             const isActive = event.id === active.id;
             return (
@@ -84,7 +96,7 @@ export function PastEvents({ events }: { events: PastEvent[] }) {
                 onClick={() => setActiveId(event.id)}
                 aria-pressed={isActive}
                 style={{ "--i": index } as CSSProperties}
-                className={`stagger-item group flex w-60 shrink-0 flex-col overflow-hidden rounded-card border bg-surface text-left transition duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-[0.97] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-72 ${
+                className={`stagger-item group flex w-60 shrink-0 flex-col overflow-hidden rounded-card border bg-surface text-left transition-all duration-500 ease-[var(--ease-editorial)] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-[0.97] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-72 ${
                   isActive
                     ? "border-lapacho ring-2 ring-lapacho/40"
                     : "border-hairline hover:border-hairline-strong"
@@ -112,7 +124,16 @@ export function PastEvents({ events }: { events: PastEvent[] }) {
                 </span>
               </button>
             );
-          })}
+            })}
+          </div>
+          <button
+            type="button"
+            onClick={() => moveEvent(1)}
+            aria-label="Ver siguiente evento"
+            className="flex size-11 shrink-0 items-center justify-center rounded-pill border border-hairline-strong bg-surface text-text transition-all duration-300 ease-[var(--ease-editorial)] hover:-translate-y-0.5 hover:border-lapacho hover:text-lapacho focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-[0.96] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+          >
+            <ArrowRight aria-hidden="true" className="size-5" />
+          </button>
         </div>
       ) : null}
 

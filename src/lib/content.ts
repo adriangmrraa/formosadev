@@ -61,6 +61,60 @@ export const upcomingEvent: UpcomingEvent | undefined = {
 // add an event, drop its assets there and prepend an entry to this array.
 export const pastEvents: PastEvent[] = [
   {
+    id: "meta-meetup-agentes-ia-apis-2026",
+    descriptor: "Meta Meetup · Formosa.dev",
+    title: "Meta Meetup | Agentes de IA, APIs y soluciones para empresas",
+    date: "Viernes 30 de octubre de 2026",
+    location: "Diario El Comercial — Hipólito Yrigoyen 58, Formosa Capital",
+    description:
+      "Un encuentro presencial y práctico para explorar WhatsApp, Instagram y Facebook, sus APIs e integraciones con agentes de IA para resolver necesidades reales de empresas.",
+    url: "https://luma.com/k5a27ahf",
+    media: [
+      {
+        kind: "image",
+        src: "/assets/eventos/meta-meetup/escena-01-auditorio.webp",
+        alt: "Auditorio del Meta Meetup con participantes siguiendo la jornada",
+        width: 1254,
+        height: 1254,
+      },
+      {
+        kind: "image",
+        src: "/assets/eventos/meta-meetup/escena-02-laptop-y-charla.webp",
+        alt: "Participante con su laptop durante una charla del Meta Meetup",
+        width: 941,
+        height: 1672,
+      },
+      {
+        kind: "image",
+        src: "/assets/eventos/meta-meetup/escena-03-expositor.webp",
+        alt: "Expositor durante la presentación del Meta Meetup",
+        width: 1254,
+        height: 1254,
+      },
+      {
+        kind: "image",
+        src: "/assets/eventos/meta-meetup/escena-04-trabajo-en-sala.webp",
+        alt: "Participantes trabajando en la sala durante el Meta Meetup",
+        width: 1448,
+        height: 1086,
+      },
+      {
+        kind: "image",
+        src: "/assets/eventos/meta-meetup/escena-05-equipos-trabajando.webp",
+        alt: "Equipos desarrollando soluciones durante la jornada",
+        width: 1086,
+        height: 1448,
+      },
+      {
+        kind: "image",
+        src: "/assets/eventos/meta-meetup/escena-06-mesa-de-equipo.webp",
+        alt: "Mesa de trabajo colaborativo durante el Meta Meetup",
+        width: 1086,
+        height: 1448,
+      },
+    ],
+  },
+  {
     id: "road-to-colosseum-formosa-2026",
     descriptor: "Road to Colosseum · Superteam Argentina",
     title: "Superteam Argentina Hackathon | Road to Colosseum X Formosa",

@@ -215,8 +215,11 @@ export function EventGallery({
       >
         <CoverFlow
           items={items}
-          itemWidth={300}
-          itemHeight={400}
+          itemWidth={340}
+          itemHeight={420}
+          centerGap={220}
+          stackSpacing={88}
+          rotation={32}
           initialIndex={media.length - 1}
           onItemClick={(_item, i) => open(i)}
           onIndexChange={setActiveIndex}
