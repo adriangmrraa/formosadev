@@ -41,6 +41,10 @@ yarn-error.log*
 next-env.d.ts
 # Local AI runtime state
 .atl/
+.codebase-memory/
+
+# Local temp artifacts (drafts, one-off scripts)
+.tmp-*
 
 # playwright
 /test-results/
