@@ -89,6 +89,8 @@ export interface PastEvent {
 export interface FaqItem {
   question: string;
   answer: string;
+  /** Action link shown after the answer, when a concrete channel exists. */
+  link?: { label: string; url: string };
 }
 
 export interface Pillar {

@@ -5,6 +5,7 @@ import {
   Coffee,
   MessageCircle,
   Ticket,
+  UserPlus,
   Users,
 } from "lucide-react";
 import Image from "next/image";
@@ -44,6 +45,8 @@ import {
   joinNote,
   pastEvents,
   pillars,
+  teamFormUrl,
+  teamRecruit,
   upcomingEvent,
 } from "../lib/content";
 import type { Collaborator, EventVideo } from "../lib/types";
@@ -460,10 +463,15 @@ export default function Home() {
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <CommunityJoinTrigger className={buttonClass({ variant: "onDarkAccent" })}>
-                <MessageCircle aria-hidden="true" className="size-4" />
+              <Button
+                href={teamFormUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="onDarkAccent"
+                icon={<UserPlus />}
+              >
                 Quiero activar mi localidad
-              </CommunityJoinTrigger>
+              </Button>
               <Button
                 href={contactWhatsAppUrl}
                 target="_blank"
@@ -525,6 +533,23 @@ export default function Home() {
               eventos, contenido y diseño. Una organización abierta, no una marca
               personal.
             </p>
+            <p className="mt-4 max-w-2xl font-light leading-relaxed text-text-muted">
+              {teamRecruit.pitch}
+            </p>
+            <div className="mt-6">
+              <Button
+                href={teamFormUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="accent"
+                icon={<UserPlus />}
+              >
+                Quiero sumarme al equipo
+              </Button>
+              <p className="mt-3 max-w-md text-sm font-light leading-relaxed text-text-muted">
+                {teamRecruit.ctaNote}
+              </p>
+            </div>
             <EmptyState
               className="mt-8 max-w-2xl"
               icon={<Users className="size-5" />}
@@ -555,6 +580,20 @@ export default function Home() {
                   <p className="mt-3 font-light leading-relaxed text-text-muted">
                     {item.answer}
                   </p>
+                  {item.link ? (
+                    <a
+                      href={item.link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-text transition-colors duration-200 hover:text-lapacho focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                    >
+                      {item.link.label}
+                      <ChevronRight
+                        aria-hidden="true"
+                        className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                      />
+                    </a>
+                  ) : null}
                 </details>
               ))}
             </div>

@@ -39,6 +39,19 @@ export const contactWhatsAppUrl = "https://wa.me/5491162793009";
 export const joinNote =
   "Unite al grupo de WhatsApp para ser parte de la comunidad.";
 
+// Public participation form ("Sumate al equipo de Formosa.dev", Google Forms).
+// Canonical destination for team applications and centinela/coordinador
+// postulations — linked, never embedded (the form is a multi-page flow).
+export const teamFormUrl =
+  "https://docs.google.com/forms/d/e/1FAIpQLSdlj1cNG-aqr8jl_nvoFmhTfVZWBrLsAX6ivYegCG-3zF1b0g/viewform";
+
+// Recruitment copy for the Equipo section, distilled from the form's own copy.
+export const teamRecruit = {
+  pitch:
+    "Abrimos la convocatoria para sumarte al equipo: desarrollo, diseño, IA, marketing, comunicación, ventas, organización de eventos, emprendedores y estudiantes. También buscamos coordinadores y centinelas en las distintas localidades de la provincia para impulsar meetups, workshops y comunidad local. No necesitás ser experto ni tener años de experiencia: podés aportar desde lo que sabés, desde lo que estás aprendiendo o simplemente desde tus ganas de hacer que las cosas sucedan.",
+  ctaNote: "El formulario de participación tarda entre 5 y 8 minutos.",
+};
+
 // Confirmed upcoming event. Every detail here is verified on its public Luma
 // registration page (title, venue, note). Leave `upcomingEvent` undefined when
 // there is no confirmed event so the section falls back to an honest empty
@@ -275,7 +288,8 @@ export const faq: FaqItem[] = [
   {
     question: "¿Cómo puedo ser Centinela?",
     answer:
-      "La red de Centinelas, referentes locales en otras localidades de la provincia, está en construcción. Cuando esté lista va a haber una forma concreta de postularte. Mientras tanto, podés sumarte a la comunidad y contarnos de dónde sos.",
+      "Los centinelas son referentes locales que impulsan meetups, workshops y comunidad en las distintas localidades de la provincia. Podés postularte desde el formulario de participación del equipo.",
+    link: { label: "Completar el formulario", url: teamFormUrl },
   },
   {
     question: "¿Mi empresa o mi local puede colaborar?",
