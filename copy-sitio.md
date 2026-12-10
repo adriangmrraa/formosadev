@@ -84,6 +84,14 @@
 
 ---
 
+## BLOQUE DESTACADO: LAPACHO LAB
+
+- Etiqueta: Aprendizaje interactivo
+- Título: Lapacho Lab
+- Descripción: El laboratorio de Formosa.dev para aprender haciendo. Practicá inglés o español técnico con desafíos de programación y agentes de IA.
+- CTA: Conocé Lapacho Lab
+- Destino: https://aprendenglish.vercel.app/sobre-lapacho
+
 ## SECTION 2: QUE ES FORMOSA.DEV?
 
 ### Titulo

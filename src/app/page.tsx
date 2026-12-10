@@ -3,6 +3,7 @@ import {
   ChevronDown,
   ChevronRight,
   Coffee,
+  FlaskConical,
   MessageCircle,
   Ticket,
   UserPlus,
@@ -43,6 +44,7 @@ import {
   faq,
   institutional,
   joinNote,
+  lapachoLab,
   pastEvents,
   pillars,
   teamFormUrl,
@@ -172,6 +174,31 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <Section
+          id="lapacho-lab"
+          ariaLabel={lapachoLab.title}
+          tone="strip"
+          spacing="compact"
+        >
+          <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-8">
+            <div>
+              <Eyebrow size="xs">{lapachoLab.eyebrow}</Eyebrow>
+              <SectionHeading className="mt-1">{lapachoLab.title}</SectionHeading>
+              <p className="mt-2 max-w-xl leading-relaxed text-text-muted">
+                {lapachoLab.description}
+              </p>
+            </div>
+            <Button
+              href={lapachoLab.link.url}
+              variant="primary"
+              icon={<FlaskConical />}
+              className="w-full sm:w-auto"
+            >
+              {lapachoLab.link.label}
+            </Button>
+          </div>
+        </Section>
 
         {/* 02 — Eventos (próximo + anteriores) */}
         <Section id="evento">
