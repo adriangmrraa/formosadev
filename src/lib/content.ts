@@ -31,6 +31,17 @@ export const institutional: InstitutionalCopy = {
   joinUrlLabel: "Unite a la comunidad de WhatsApp",
 };
 
+export const lapachoLab = {
+  eyebrow: "Aprendizaje interactivo",
+  title: "Lapacho Lab",
+  description:
+    "El laboratorio de Formosa.dev para aprender haciendo. Practicá inglés o español técnico con desafíos de programación y agentes de IA.",
+  link: {
+    label: "Conocé Lapacho Lab",
+    url: "https://aprendenglish.vercel.app/sobre-lapacho",
+  },
+} as const;
+
 export const communityWhatsAppUrl = institutional.joinUrl;
 export const communityTelegramUrl = "https://t.me/+SVRF2loStn_ovjiS";
 export const xProfileUrl = "https://x.com/formosadev";
